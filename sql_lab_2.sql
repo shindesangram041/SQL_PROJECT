@@ -1,0 +1,18 @@
+create table accounts(accountid int, accounttype varchar(20), balance decimal(10,2));
+create table tranctions(tranctionid int, tranctiondate date, amount decimal(10,2),tranctiontype varchar(20));
+create table branches( brancheid int, branchname varchar(100), branchaddress varchar(200), branchphone varchar(15)); 
+create table accountbranches(assignmentdate date);
+create table loans(loanid int, loanamount decimal(10,2), interestrate decimal(5,2), startdate date, enddate daTE);
+desc loans;
+desc customers;
+show tables;
+alter table customers add dateofbirth date;
+alter table customers modify phone varchar(20);
+alter table accounts add constraint chk_minbalance check (balance >-1000);
+drop table accountbranches;
+alter table customers add primary key(customerid);
+desc accounts;
+alter table accounts add customerid int;
+alter table accounts add constraint fk_accounts_customers foreign key(customerid) references customers(customerid);
+alter table customers modify firstname varchar(50) not null;
+alter table customers add constraint uq_email unique(email);
